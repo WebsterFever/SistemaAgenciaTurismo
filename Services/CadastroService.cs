@@ -14,7 +14,7 @@ public class CadastroService(SistemaAgenciaTurismoContext db, LogService logs) {
  using var tx=db.Database.BeginTransaction(IsolationLevel.Serializable);
  try {
  var p=db.PacotesTuristicos.Find(r.PacoteTuristicoId);
- if(p==null || !db.Clientes.Any(c=>c.Id==r.ClienteId))return "Cliente ou pacote inválido.";
+ if(p==null || p.DeletedAt!=null || !db.Clientes.Any(c=>c.Id==r.ClienteId))return "Cliente ou pacote inválido.";
  if(p.DataInicio.Date<=DateTime.Today)return "O pacote deve ter data futura.";
  if(db.Reservas.Any(x=>x.ClienteId==r.ClienteId && x.PacoteTuristicoId==r.PacoteTuristicoId))return "Reserva duplicada.";
  Action<string> alerta=logs.LogToConsole;

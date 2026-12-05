@@ -9,4 +9,4 @@
 @if (Model.Resultado.HasValue) {
 <div class="result"><p>Desconto: R$ @((Model.Preco!.Value - Model.Resultado.Value).ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</p><strong>Preço final: R$ @(Model.Resultado.Value.ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</strong></div>
 }
-<p><a asp-page="/Reservas/Calcular">Calcular valor total da reserva</a></p></main></body></html>
+<p><a asp-page="/Reservas/Calcular">Calcular valor total da reserva</a></p><p><a asp-page="/Reservas/Capacidade">Verificar capacidade de reservas</a></p></main></body></html>

@@ -1,0 +1,12 @@
+@page
+@model SistemaAgenciaTurismo.Pages.Reservas.CalcularModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Calcular reserva</title>
+<style>body{font-family:system-ui;background:#edf4f7;color:#15364a;margin:0}header{background:#124e66;color:white;padding:24px}main{max-width:480px;margin:40px auto;padding:28px;background:white;border-radius:16px;box-shadow:0 8px 30px #1232}input,button{box-sizing:border-box;width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #abc}button{background:#126c75;color:white;font-weight:bold;cursor:pointer}.result{background:#e1f5ec;padding:16px;border-radius:8px}.field-validation-error{color:#a00}a{color:#126c75}</style></head>
+<body><header>Agência de Turismo</header><main><a asp-page="/Index">Voltar ao início</a><h1>Calcular valor da reserva</h1><p>Informe a duração do pacote e o preço da diária em reais inteiros.</p>
+<form method="post"><label asp-for="QuantidadeDias">Quantidade de dias</label><input asp-for="QuantidadeDias" type="number" min="1" max="3650" step="1" required><span asp-validation-for="QuantidadeDias"></span>
+<label asp-for="PrecoDiaria">Preço da diária (R$)</label><input asp-for="PrecoDiaria" type="number" min="1" step="1" required><span asp-validation-for="PrecoDiaria"></span><button type="submit">Calcular total</button></form>
+@if (Model.Total.HasValue) {<div class="result"><strong>Valor total: @(Model.Total.Value.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</strong></div>}
+</main></body></html>

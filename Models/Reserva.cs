@@ -5,8 +5,8 @@ public class Reserva
 {
     public int Id { get; set; }
     [Required, MinLength(3), StringLength(200)] public string Descricao { get; set; } = "";
-    public int ClienteId { get; set; }
-    public int PacoteTuristicoId { get; set; }
+    [Range(1,int.MaxValue)] public int ClienteId { get; set; }
+    [Range(1,int.MaxValue)] public int PacoteTuristicoId { get; set; }
     public DateTime DataReserva { get; set; }
 
     [Microsoft.AspNetCore.Mvc.ModelBinding.Validation.ValidateNever] public Cliente Cliente {get;set;}=null!;

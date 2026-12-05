@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using SistemaAgenciaTurismo.Models;
 using SistemaAgenciaTurismo.Services;
 namespace SistemaAgenciaTurismo.Pages;
+[Authorize]
 public class CreatePacoteTuristicoModel(CadastroService cadastro):PageModel {
  [BindProperty] public PacoteTuristico Pacote {get;set;}=new();
  [BindProperty] public int[] DestinoIds {get;set;}=Array.Empty<int>();

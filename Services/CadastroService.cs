@@ -8,7 +8,8 @@ public class CadastroService(SistemaAgenciaTurismoContext db, LogService logs) {
  public PacoteTuristico[] Pacotes => db.PacotesTuristicos.AsNoTracking().Include(p=>p.Destinos).ThenInclude(c=>c.PaisDestino).ToArray();
  public Reserva[] Reservas => db.Reservas.AsNoTracking().ToArray();
  public void Add(Cliente c){c.Id=0;db.Clientes.Add(c);db.SaveChanges();}
- public void Add(PacoteTuristico p){p.Id=0;db.PacotesTuristicos.Add(p);db.SaveChanges();}
+ public CidadeDestino[] Cidades=>db.CidadesDestino.AsNoTracking().Include(c=>c.PaisDestino).ToArray();
+ public void Add(PacoteTuristico p,int[] ids){p.Id=0;p.Destinos=db.CidadesDestino.Where(c=>ids.Contains(c.Id)).ToList();db.PacotesTuristicos.Add(p);db.SaveChanges();}
  public string? Add(Reserva r){
  using var tx=db.Database.BeginTransaction(IsolationLevel.Serializable);
  try {

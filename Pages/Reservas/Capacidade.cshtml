@@ -1,0 +1,8 @@
+@page
+@model SistemaAgenciaTurismo.Pages.Reservas.CapacidadeModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Capacidade de reservas</title><style>body{font-family:system-ui;background:#edf4f7;color:#15364a;margin:0}header{background:#124e66;color:white;padding:24px}main{max-width:480px;margin:40px auto;padding:28px;background:white;border-radius:16px}input,button{box-sizing:border-box;width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #abc}button{background:#126c75;color:white;font-weight:bold}.alert{padding:16px;border-radius:8px;background:#e1f5ec}.blocked{background:#ffe4e4}.field-validation-error{color:#a00}</style></head>
+<body><header>Agência de Turismo</header><main><a asp-page="/Index">Voltar ao início</a><h1>Controle de capacidade</h1><p>Simule uma nova tentativa de reserva.</p><form method="post"><label asp-for="CapacidadeMaxima">Capacidade máxima</label><input asp-for="CapacidadeMaxima" type="number" min="1" required><span asp-validation-for="CapacidadeMaxima"></span><label asp-for="QuantidadeReservas">Reservas existentes</label><input asp-for="QuantidadeReservas" type="number" min="0" required><span asp-validation-for="QuantidadeReservas"></span><button type="submit">Verificar nova reserva</button></form>
+@if (Model.Permitida.HasValue) {<div class="alert @(Model.Permitida == false ? "blocked" : "")" role="status">@Model.Mensagem</div>}
+</main></body></html>

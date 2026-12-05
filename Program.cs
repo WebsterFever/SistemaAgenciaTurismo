@@ -1,7 +1,10 @@
+using Microsoft.EntityFrameworkCore;
+using SistemaAgenciaTurismo.Data;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
-builder.Services.AddSingleton<SistemaAgenciaTurismo.Services.CadastroService>();
+builder.Services.AddScoped<SistemaAgenciaTurismo.Services.CadastroService>();
 builder.Services.AddSingleton<SistemaAgenciaTurismo.Services.LogService>();
+builder.Services.AddDbContext<SistemaAgenciaTurismoContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 var app = builder.Build();
 app.UseStaticFiles();
 app.MapRazorPages();

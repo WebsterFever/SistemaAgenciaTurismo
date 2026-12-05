@@ -9,6 +9,8 @@ public class Reserva
     public int PacoteTuristicoId { get; set; }
     public DateTime DataReserva { get; set; }
 
+    [Microsoft.AspNetCore.Mvc.ModelBinding.Validation.ValidateNever] public Cliente Cliente {get;set;}=null!;
+    [Microsoft.AspNetCore.Mvc.ModelBinding.Validation.ValidateNever] public PacoteTuristico PacoteTuristico {get;set;}=null!;
     public event Action<string>? CapacityReached;
 
     public bool VerificarCapacidade(int quantidadeReservas, int capacidadeMaxima)

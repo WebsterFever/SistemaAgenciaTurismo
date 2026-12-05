@@ -1,0 +1,3 @@
+@page 
+@model SistemaAgenciaTurismo.Pages.CreateClienteModel
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/site.css"><title>Agência de Turismo</title></head><body><main><a asp-page="/Index">Início</a><h1>Cadastrar cliente</h1><form method="post"><div asp-validation-summary="All"></div><label asp-for="Cliente.Nome">Nome</label><input asp-for="Cliente.Nome" type="text"><span asp-validation-for="Cliente.Nome"></span><label asp-for="Cliente.Email">E-mail</label><input asp-for="Cliente.Email" type="email"><span asp-validation-for="Cliente.Email"></span><button type="submit">Salvar</button></form></main></body></html>

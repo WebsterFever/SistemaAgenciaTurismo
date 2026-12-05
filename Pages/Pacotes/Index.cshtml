@@ -1,0 +1,4 @@
+@page
+@model SistemaAgenciaTurismo.Pages.Pacotes.IndexModel
+<link rel="stylesheet" href="/css/site.css"><main><h1>Pacotes turísticos</h1><a asp-page="/Index">Início</a> | <a asp-page="/CreatePacoteTuristico">Novo pacote</a>
+@foreach(var p in Model.Pacotes){<section><h2>@p.Titulo</h2><p>@p.DataInicio.ToString("dd/MM/yyyy") — @p.Preco.ToString("C2",System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))</p><p>@string.Join(", ",p.Destinos.Select(c=>c.Nome+" - "+c.PaisDestino.Nome))</p><a asp-page="/PacoteTuristicoDetails" asp-route-id="@p.Id">Detalhes</a> | <a asp-page="Edit" asp-route-id="@p.Id">Editar</a> | <a asp-page="Delete" asp-route-id="@p.Id">Excluir</a></section>}</main>

@@ -1,27 +1,29 @@
+using Microsoft.EntityFrameworkCore;
+using SistemaAgenciaTurismo.Data;
 using SistemaAgenciaTurismo.Models;
+using System.Data;
 namespace SistemaAgenciaTurismo.Services;
-public class CadastroService(LogService logs) {
- private readonly object gate = new();
- private readonly List<Cliente> clientes = new();
- private readonly List<PacoteTuristico> pacotes = new();
- private readonly List<Reserva> reservas = new();
- public Cliente[] Clientes {get {lock(gate) return clientes.ToArray();}}
- public PacoteTuristico[] Pacotes {get {lock(gate) return pacotes.ToArray();}}
- public Reserva[] Reservas {get {lock(gate) return reservas.ToArray();}}
- public void Add(Cliente c) {lock(gate){c.Id=clientes.Count+1; clientes.Add(c);}}
- public void Add(PacoteTuristico p) {lock(gate){p.Id=pacotes.Count+1; pacotes.Add(p);}}
- public string? Add(Reserva r) {lock(gate){
- var p=pacotes.Find(x=>x.Id==r.PacoteTuristicoId);
- if(p==null || !clientes.Exists(x=>x.Id==r.ClienteId)) return "Cliente ou pacote inválido.";
- if(p.DataInicio.Date<=DateTime.Today) return "O pacote deve ter data futura.";
- if(reservas.Exists(x=>x.ClienteId==r.ClienteId && x.PacoteTuristicoId==r.PacoteTuristicoId)) return "Reserva duplicada.";
+public class CadastroService(SistemaAgenciaTurismoContext db, LogService logs) {
+ public Cliente[] Clientes => db.Clientes.AsNoTracking().ToArray();
+ public PacoteTuristico[] Pacotes => db.PacotesTuristicos.AsNoTracking().Include(p=>p.Destinos).ThenInclude(c=>c.PaisDestino).ToArray();
+ public Reserva[] Reservas => db.Reservas.AsNoTracking().ToArray();
+ public void Add(Cliente c){c.Id=0;db.Clientes.Add(c);db.SaveChanges();}
+ public void Add(PacoteTuristico p){p.Id=0;db.PacotesTuristicos.Add(p);db.SaveChanges();}
+ public string? Add(Reserva r){
+ using var tx=db.Database.BeginTransaction(IsolationLevel.Serializable);
+ try {
+ var p=db.PacotesTuristicos.Find(r.PacoteTuristicoId);
+ if(p==null || !db.Clientes.Any(c=>c.Id==r.ClienteId))return "Cliente ou pacote inválido.";
+ if(p.DataInicio.Date<=DateTime.Today)return "O pacote deve ter data futura.";
+ if(db.Reservas.Any(x=>x.ClienteId==r.ClienteId && x.PacoteTuristicoId==r.PacoteTuristicoId))return "Reserva duplicada.";
  Action<string> alerta=logs.LogToConsole;
  r.CapacityReached+=alerta;
- bool permitido=r.VerificarCapacidade(reservas.Count(x=>x.PacoteTuristicoId==p.Id),p.CapacidadeMaxima);
+ bool permitido=r.VerificarCapacidade(db.Reservas.Count(x=>x.PacoteTuristicoId==p.Id),p.CapacidadeMaxima);
  r.CapacityReached-=alerta;
- if(!permitido) return "Pacote sem vagas.";
- r.Id=reservas.Count+1; r.DataReserva=DateTime.Now; reservas.Add(r);
+ if(!permitido)return "Pacote sem vagas.";
+ r.Id=0;r.DataReserva=DateTime.Now;db.Reservas.Add(r);db.SaveChanges();tx.Commit();
+ } catch(DbUpdateException){return "Não foi possível salvar a reserva. Verifique a disponibilidade e tente novamente.";}
  logs.Registrar($"Reserva {r.Id} criada.");
  return null;
- }}
+ }
 }

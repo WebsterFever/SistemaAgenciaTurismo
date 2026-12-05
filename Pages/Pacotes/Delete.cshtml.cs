@@ -1,0 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using SistemaAgenciaTurismo.Data;
+using SistemaAgenciaTurismo.Models;
+namespace SistemaAgenciaTurismo.Pages.Pacotes;
+[Authorize]
+public class DeleteModel(SistemaAgenciaTurismoContext db):PageModel {
+ public PacoteTuristico Pacote {get;private set;}=null!;
+ public async Task<IActionResult> OnGetAsync(int id){var p=await db.PacotesTuristicos.FindAsync(id);if(p==null || p.DeletedAt!=null)return NotFound();Pacote=p;return Page();}
+ public async Task<IActionResult> OnPostAsync(int id){var p=await db.PacotesTuristicos.FindAsync(id);if(p==null || p.DeletedAt!=null)return NotFound();p.DeletedAt=DateTime.UtcNow;await db.SaveChangesAsync();return RedirectToPage("Index");}
+}

@@ -1,3 +1,42 @@
-@page 
+@page
 @model SistemaAgenciaTurismo.Pages.CreateReservaModel
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/site.css"><title>Agência de Turismo</title></head><body><main><a asp-page="/Index">Início</a><h1>Cadastrar reserva</h1><form method="post"><div asp-validation-summary="All"></div><label asp-for="Reserva.Descricao">Descrição da reserva</label><input asp-for="Reserva.Descricao"><span asp-validation-for="Reserva.Descricao"></span><label asp-for="Reserva.ClienteId">Cliente</label><select asp-for="Reserva.ClienteId"><option value="0">Selecione</option>@foreach(var c in Model.Clientes){<option value="@c.Id">@c.Nome</option>}</select><label asp-for="Reserva.PacoteTuristicoId">Pacote</label><select asp-for="Reserva.PacoteTuristicoId"><option value="0">Selecione</option>@foreach(var p in Model.Pacotes){<option value="@p.Id">@p.Titulo</option>}</select><button type="submit">Salvar</button></form></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+        <title>Agência de Turismo</title>
+    </head>
+    <body>
+        <main>
+            <a asp-page="/Index">Início</a>
+            <h1>Cadastrar reserva</h1>
+            <form method="post">
+                <div asp-validation-summary="All">
+                </div>
+                <label asp-for="Reserva.Descricao">Descrição da reserva</label>
+                <input asp-for="Reserva.Descricao">
+                <span asp-validation-for="Reserva.Descricao">
+                </span>
+                <label asp-for="Reserva.ClienteId">Cliente</label>
+                <select asp-for="Reserva.ClienteId">
+                    <option value="0">Selecione</option>
+                    @foreach(var c in Model.Clientes)
+                    {
+                        <option value="@c.Id">@c.Nome</option>
+                    }
+                </select>
+                <label asp-for="Reserva.PacoteTuristicoId">Pacote</label>
+                <select asp-for="Reserva.PacoteTuristicoId">
+                    <option value="0">Selecione</option>
+                    @foreach(var p in Model.Pacotes)
+                    {
+                        <option value="@p.Id">@p.Titulo</option>
+                    }
+                </select>
+                <button type="submit">Salvar</button>
+            </form>
+        </main>
+    </body>
+</html>

@@ -3,10 +3,113 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agência de Turismo</title><style>body{font-family:system-ui;background:#edf4f7;color:#15364a;margin:0}header{background:#124e66;color:white;padding:24px}main{max-width:480px;margin:40px auto;padding:28px;background:white;border-radius:16px;box-shadow:0 8px 30px #1232}input,button{box-sizing:border-box;width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #abc}button{background:#126c75;color:white;font-weight:bold;cursor:pointer}.result{background:#e1f5ec;padding:16px;border-radius:8px}.field-validation-error{color:#a00}</style></head>
-<body><header>Agência de Turismo</header><main><h1>Calculadora de desconto</h1><p>Economize 10% no preço da diária.</p>
-<form method="post"><label asp-for="Preco">Preço da diária (R$)</label><input asp-for="Preco" type="number" min="0.01" max="100000000" step="0.01" required><span asp-validation-for="Preco"></span><button type="submit">Calcular desconto</button></form>
-@if (Model.Resultado.HasValue) {
-<div class="result"><p>Desconto: R$ @((Model.Preco!.Value - Model.Resultado.Value).ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</p><strong>Preço final: R$ @(Model.Resultado.Value.ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</strong></div>
-}
-<p><a asp-page="/Reservas/Calcular">Calcular valor total da reserva</a></p><p><a asp-page="/Reservas/Capacidade">Verificar capacidade de reservas</a></p><hr><h2>Gerenciamento</h2><p><a asp-page="/CreateCliente">Cadastrar cliente</a></p><p><a asp-page="/CreatePacoteTuristico">Cadastrar pacote</a></p><p><a asp-page="/CreateReserva">Cadastrar reserva</a></p><p><a asp-page="/ViewNotes">Anotações</a></p><p><a asp-page="/CreatePaisDestino">Cadastrar país</a></p><p><a asp-page="/CreateCidadeDestino">Cadastrar cidade</a></p><p><a asp-page="/Pacotes/Index">Gerenciar pacotes</a></p><form method="post" asp-page="/Logout"><button type="submit">Sair</button></form></main></body></html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Agência de Turismo</title>
+        <style>
+            body {
+                font-family: system-ui;
+                background: #edf4f7;
+                color: #15364a;
+                margin: 0;
+            }
+
+            header {
+                background: #124e66;
+                color: white;
+                padding: 24px;
+            }
+
+            main {
+                max-width: 480px;
+                margin: 40px auto;
+                padding: 28px;
+                background: white;
+                border-radius: 16px;
+                box-shadow: 0 8px 30px #1232;
+            }
+
+            input,button {
+                box-sizing: border-box;
+                width: 100%;
+                padding: 12px;
+                margin: 10px 0;
+                border-radius: 8px;
+                border: 1px solid #abc;
+            }
+
+            button {
+                background: #126c75;
+                color: white;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .result {
+                background: #e1f5ec;
+                padding: 16px;
+                border-radius: 8px;
+            }
+
+            .field-validation-error {
+                color: #a00;
+            }
+        </style>
+    </head>
+    <body>
+        <header>Agência de Turismo</header>
+        <main>
+            <h1>Calculadora de desconto</h1>
+            <p>Economize 10% no preço da diária.</p>
+            <form method="post">
+                <label asp-for="Preco">Preço da diária (R$)</label>
+                <input asp-for="Preco" type="number" min="0.01" max="100000000" step="0.01" required>
+                <span asp-validation-for="Preco">
+                </span>
+                <button type="submit">Calcular desconto</button>
+            </form>
+            @if (Model.Resultado.HasValue)
+            {
+
+                <div class="result">
+                    <p>Desconto: R$ @((Model.Preco!.Value - Model.Resultado.Value).ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</p>
+                    <strong>Preço final: R$ @(Model.Resultado.Value.ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</strong>
+                </div>
+            }
+
+            <p>
+            <a asp-page="/Reservas/Calcular">Calcular valor total da reserva</a>
+            </p>
+            <p>
+            <a asp-page="/Reservas/Capacidade">Verificar capacidade de reservas</a>
+            </p>
+            <hr>
+            <h2>Gerenciamento</h2>
+            <p>
+            <a asp-page="/CreateCliente">Cadastrar cliente</a>
+            </p>
+            <p>
+            <a asp-page="/CreatePacoteTuristico">Cadastrar pacote</a>
+            </p>
+            <p>
+            <a asp-page="/CreateReserva">Cadastrar reserva</a>
+            </p>
+            <p>
+            <a asp-page="/ViewNotes">Anotações</a>
+            </p>
+            <p>
+            <a asp-page="/CreatePaisDestino">Cadastrar país</a>
+            </p>
+            <p>
+            <a asp-page="/CreateCidadeDestino">Cadastrar cidade</a>
+            </p>
+            <p>
+            <a asp-page="/Pacotes/Index">Gerenciar pacotes</a>
+            </p>
+            <form method="post" asp-page="/Logout">
+                <button type="submit">Sair</button>
+            </form>
+        </main>
+    </body>
+</html>

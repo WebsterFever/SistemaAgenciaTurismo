@@ -9,6 +9,18 @@ builder.Services.AddScoped<SistemaAgenciaTurismo.Services.CadastroService>();
 builder.Services.AddSingleton<SistemaAgenciaTurismo.Services.LogService>();
 builder.Services.AddDbContext<SistemaAgenciaTurismoContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<SistemaAgenciaTurismoContext>();
+
+    if ((db.Database.GetMigrations()).Any())
+    {
+        await db.Database.MigrateAsync();
+        await DatabaseSeeder.SeedAsync(db);
+    }
+}
+
 app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();

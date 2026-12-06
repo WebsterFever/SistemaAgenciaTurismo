@@ -1,3 +1,15 @@
 @page
 @model SistemaAgenciaTurismo.Pages.LoginModel
-<link rel="stylesheet" href="/css/site.css"><main><h1>Acesso administrativo</h1><form method="post"><div asp-validation-summary="All"></div><label asp-for="Usuario">Usuário</label><input asp-for="Usuario"><label asp-for="Senha">Senha</label><input asp-for="Senha" type="password"><button>Entrar</button></form></main>
+<link rel="stylesheet" href="/css/site.css">
+<main>
+    <h1>Acesso administrativo</h1>
+    <form method="post">
+        <div asp-validation-summary="All">
+        </div>
+        <label asp-for="Usuario">Usuário</label>
+        <input asp-for="Usuario">
+        <label asp-for="Senha">Senha</label>
+        <input asp-for="Senha" type="password">
+        <button>Entrar</button>
+    </form>
+</main>

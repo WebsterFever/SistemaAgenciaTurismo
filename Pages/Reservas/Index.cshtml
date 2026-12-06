@@ -1,0 +1,60 @@
+@page
+@model SistemaAgenciaTurismo.Pages.Reservas.IndexModel
+@using System.Globalization
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/site.css">
+    <title>Consultar reservas</title>
+    <style>
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #dce5e9; }
+        th { background: #edf4f7; }
+        .actions { margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+    <main>
+        <a asp-page="/Index">Início</a>
+        <h1>Consultar reservas</h1>
+        <p class="actions"><a asp-page="/CreateReserva">Nova reserva</a></p>
+        @if (Model.Reservas.Count == 0)
+        {
+            <p>Nenhuma reserva cadastrada.</p>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Pacote</th>
+                            <th>Data da reserva</th>
+                            <th>Total</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var reserva in Model.Reservas)
+                        {
+                            <tr>
+                                <td>@reserva.Id</td>
+                                <td>@reserva.Cliente.Nome</td>
+                                <td>@reserva.PacoteTuristico.Titulo</td>
+                                <td>@reserva.DataReserva.ToString("dd/MM/yyyy")</td>
+                                <td>@((reserva.PacoteTuristico.Preco * reserva.PacoteTuristico.QuantidadeDias).ToString("C2", CultureInfo.GetCultureInfo("pt-BR")))</td>
+                                <td><a asp-page="/ReservaDetails" asp-route-id="@reserva.Id">Ver detalhes</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </main>
+</body>
+</html>

@@ -1,3 +1,31 @@
 @page
 @model SistemaAgenciaTurismo.Pages.CreateCidadeDestinoModel
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="/css/site.css"><title>Destinos</title></head><body><main><a asp-page="/Index">Início</a><h1>Cadastrar destino</h1><form method="post"><div asp-validation-summary="All"></div><label asp-for="Nome">Cidade</label><input asp-for="Nome"><label asp-for="PaisId">País</label><select asp-for="PaisId"><option value="0">Selecione</option>@foreach(var p in Model.Paises){<option value="@p.Id">@p.Nome</option>}</select><button>Salvar</button></form></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="/css/site.css">
+        <title>Destinos</title>
+    </head>
+    <body>
+        <main>
+            <a asp-page="/Index">Início</a>
+            <h1>Cadastrar destino</h1>
+            <form method="post">
+                <div asp-validation-summary="All">
+                </div>
+                <label asp-for="Nome">Cidade</label>
+                <input asp-for="Nome">
+                <label asp-for="PaisId">País</label>
+                <select asp-for="PaisId">
+                    <option value="0">Selecione</option>
+                    @foreach(var p in Model.Paises)
+                    {
+                        <option value="@p.Id">@p.Nome</option>
+                    }
+                </select>
+                <button>Salvar</button>
+            </form>
+        </main>
+    </body>
+</html>

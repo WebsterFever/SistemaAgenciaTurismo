@@ -28,6 +28,6 @@ public class CapacidadeModel : PageModel
         reserva.CapacityReached += alerta;
         reserva.CapacityReached += mensagem => Mensagem = mensagem;
         Permitida = reserva.VerificarCapacidade(QuantidadeReservas, CapacidadeMaxima);
-        if (Permitida == true) Mensagem = "Há vagas disponíveis. Reserva permitida na simulação.";
+        if (Permitida == true) Mensagem = "Há vagas disponíveis. Reserva permitida.";
     }
 }

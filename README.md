@@ -43,7 +43,3 @@ dotnet run
 ```
 
 A configuração da conexão está em `appsettings.json`. O login é destinado exclusivamente ao ambiente acadêmico.
-
-## Status
-
-Projeto em desenvolvimento e validação local. O scaffolding pelo Visual Studio e os testes de integração com o banco de dados ainda estão pendentes.

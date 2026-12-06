@@ -1,3 +1,23 @@
 @page "{id:int}"
 @model SistemaAgenciaTurismo.Pages.ReservaDetailsModel
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/site.css"><title>Agência de Turismo</title></head><body><main><a asp-page="/Index">Início</a><h1>Reserva #@Model.Reserva.Id</h1><p>Descrição: @Model.Reserva.Descricao</p><p>Cliente: @Model.Cliente.Nome (@Model.Cliente.Email)</p><p>Pacote: @Model.Pacote.Titulo</p><p>Data da reserva: @Model.Reserva.DataReserva</p><p>Início: @Model.Pacote.DataInicio.ToShortDateString()</p><p>Total: @((Model.Pacote.Preco*Model.Pacote.QuantidadeDias).ToString("C2",System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</p></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+        <title>Agência de Turismo</title>
+    </head>
+    <body>
+        <main>
+            <a asp-page="/Index">Início</a>
+            <h1>Reserva #@Model.Reserva.Id</h1>
+            <p>Descrição: @Model.Reserva.Descricao</p>
+            <p>Cliente: @Model.Cliente.Nome (@Model.Cliente.Email)</p>
+            <p>Pacote: @Model.Pacote.Titulo</p>
+            <p>Data da reserva: @Model.Reserva.DataReserva</p>
+            <p>Início: @Model.Pacote.DataInicio.ToShortDateString()</p>
+            <p>Total: @((Model.Pacote.Preco*Model.Pacote.QuantidadeDias).ToString("C2",System.Globalization.CultureInfo.GetCultureInfo("pt-BR")))</p>
+        </main>
+    </body>
+</html>

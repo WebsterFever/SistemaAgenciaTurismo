@@ -1,3 +1,41 @@
-@page 
+@page
 @model SistemaAgenciaTurismo.Pages.ViewNotesModel
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/site.css"><title>Agência de Turismo</title></head><body><main><a asp-page="/Index">Início</a><h1>Anotações</h1><form method="post"><div asp-validation-summary="All"></div><label asp-for="Nota">Nova anotação (não inclua dados confidenciais)</label><textarea asp-for="Nota" rows="5"></textarea><span asp-validation-for="Nota"></span><button type="submit">Salvar</button></form><h2>Arquivos disponíveis</h2><ul>@foreach(var arquivo in Model.Arquivos){<li><a asp-page="/ViewNotes" asp-route-arquivo="@arquivo">@arquivo</a></li>}</ul>@if(Model.Conteudo!=null){<h2>Conteúdo</h2><pre>@Model.Conteudo</pre>}</main></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+        <title>Agência de Turismo</title>
+    </head>
+    <body>
+        <main>
+            <a asp-page="/Index">Início</a>
+            <h1>Anotações</h1>
+            <form method="post">
+                <div asp-validation-summary="All">
+                </div>
+                <label asp-for="Nota">Nova anotação (não inclua dados confidenciais)</label>
+                <textarea asp-for="Nota" rows="5">
+                </textarea>
+                <span asp-validation-for="Nota">
+                </span>
+                <button type="submit">Salvar</button>
+            </form>
+            <h2>Arquivos disponíveis</h2>
+            <ul>
+                @foreach(var arquivo in Model.Arquivos)
+                {
+                    <li>
+                        <a asp-page="/ViewNotes" asp-route-arquivo="@arquivo">@arquivo</a>
+                    </li>
+                }
+            </ul>
+            @if(Model.Conteudo!=null)
+            {
+                <h2>Conteúdo</h2>
+                <pre>@Model.Conteudo</pre>
+            }
+        </main>
+    </body>
+</html>

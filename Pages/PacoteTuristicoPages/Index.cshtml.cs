@@ -1,24 +1,15 @@
-using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using SistemaAgenciaTurismo.Models;
 using SistemaAgenciaTurismo.Data;
-
+using SistemaAgenciaTurismo.Models;
 namespace SistemaAgenciaTurismo.Pages.PacoteTuristicoPages;
-
-public class IndexModel : PageModel
+[Authorize]
+public class IndexModel(SistemaAgenciaTurismoContext db) : PageModel
 {
-    private readonly SistemaAgenciaTurismoContext _context;
-
-    public IndexModel(SistemaAgenciaTurismoContext context)
-    {
-        _context = context;
-    }
-
-    public IList<PacoteTuristico> PacoteTuristico { get; set; } = default!;
-
+    public List<PacoteTuristico> Pacotes { get; private set; } = new();
     public async Task OnGetAsync()
     {
-        PacoteTuristico = await _context.PacotesTuristicos.ToListAsync();
+        Pacotes = await db.PacotesTuristicos.AsNoTracking().Where(p => p.DeletedAt == null).Include(p => p.Destinos).ThenInclude(c => c.PaisDestino).ToListAsync();
     }
 }

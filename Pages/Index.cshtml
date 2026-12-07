@@ -22,8 +22,8 @@
             }
 
             main {
-                max-width: 480px;
-                margin: 40px auto;
+                max-width: 720px;
+                margin: 24px auto;
                 padding: 28px;
                 background: white;
                 border-radius: 16px;
@@ -46,6 +46,28 @@
                 cursor: pointer;
             }
 
+            nav a {
+                display: block;
+                padding: 12px 14px;
+                margin: 8px 0;
+                border: 1px solid #d5e3e8;
+                border-radius: 8px;
+                color: #126c75;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+            nav a:hover, nav a:focus-visible {
+                background: #edf4f7;
+                text-decoration: underline;
+            }
+
+            section {
+                margin-top: 28px;
+                padding-top: 16px;
+                border-top: 1px solid #d5e3e8;
+            }
+
             .result {
                 background: #e1f5ec;
                 padding: 16px;
@@ -58,9 +80,13 @@
         </style>
     </head>
     <body>
-        <header>Agência de Turismo</header>
+        <header>Sistema Agência de Turismo</header>
         <main>
-            <h1>Calculadora de desconto</h1>
+            <h1>Sistema Agência de Turismo</h1>
+            <p>Gerenciamento de clientes, destinos, pacotes e reservas.</p>
+            <section>
+            <h2>Parte 1 — Delegates e Eventos</h2>
+            <h3>Calculadora de desconto</h3>
             <p>Economize 10% no preço da diária.</p>
             <form method="post">
                 <label asp-for="Preco">Preço da diária (R$)</label>
@@ -78,38 +104,34 @@
                 </div>
             }
 
-            <p>
-            <a asp-page="/Reservas/Calcular">Calcular valor total da reserva</a>
-            </p>
-            <p>
-            <a asp-page="/Reservas/Capacidade">Verificar capacidade de reservas</a>
-            </p>
-            <hr>
-            <h2>Gerenciamento</h2>
-            <p>
-            <a asp-page="/CreateCliente">Cadastrar cliente</a>
-            </p>
-            <p>
-            <a asp-page="/PacoteTuristicoPages/Create">Cadastrar pacote</a>
-            </p>
-            <p>
-            <a asp-page="/CreateReserva">Cadastrar reserva</a>
-            </p>
-            <p>
-            <a asp-page="/Reservas/Index">Consultar reservas</a>
-            </p>
-            <p>
-            <a asp-page="/ViewNotes">Anotações</a>
-            </p>
-            <p>
-            <a asp-page="/CreatePaisDestino">Cadastrar país</a>
-            </p>
-            <p>
-            <a asp-page="/CreateCidadeDestino">Cadastrar cidade</a>
-            </p>
-            <p>
-            <a asp-page="/PacoteTuristicoPages/Index">Gerenciar pacotes</a>
-            </p>
+                <nav aria-label="Delegates e eventos">
+                    <a asp-page="/Reservas/Calcular">Calcular valor total da reserva</a>
+                    <a asp-page="/Reservas/Capacidade">Verificar capacidade de reservas</a>
+                </nav>
+            </section>
+            <section>
+                <h2>Parte 2 — Razor Pages e Validação</h2>
+                <nav aria-label="Cadastros e consultas">
+                    <a asp-page="/CreateCliente">Cadastrar cliente</a>
+                    <a asp-page="/CreatePaisDestino">Cadastrar país</a>
+                    <a asp-page="/CreateCidadeDestino">Cadastrar cidade</a>
+                    <a asp-page="/CreatePacoteTuristico">Cadastrar pacote turístico</a>
+                    <a asp-page="/CreateReserva">Cadastrar reserva</a>
+                    <a asp-page="/Reservas/Index">Consultar reservas</a>
+                    <a asp-page="/Pacotes/Index">Gerenciar pacotes — CRUD manual</a>
+                    <a asp-page="/ViewNotes">Sistema de anotações</a>
+                </nav>
+            </section>
+            <section>
+                <h2>Parte 3 — Acesso a Dados com EF Core</h2>
+                <p>Contexto SQL Server e relacionamentos entre entidades, utilizados nos cadastros e consultas do sistema.</p>
+            </section>
+            <section>
+                <h2>Parte 4 — Scaffolding e Autenticação</h2>
+                <nav aria-label="Scaffolding">
+                    <a asp-page="/PacoteTuristicoPages/Index">Gerenciar pacotes — CRUD com Scaffolding</a>
+                </nav>
+            </section>
             <form method="post" asp-page="/Logout">
                 <button type="submit">Sair</button>
             </form>

@@ -1,67 +1,30 @@
-@page
+@page "{id:int}"
 @model SistemaAgenciaTurismo.Pages.PacoteTuristicoPages.DetailsModel
-
-@{
-    ViewData["Title"] = "Details";
-}
-
-<h1>Details</h1>
-
-<div>
-    <h4>PacoteTuristico</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PacoteTuristico.DeletedAt)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.DeletedAt)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PacoteTuristico.Titulo)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.Titulo)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PacoteTuristico.DataInicio)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.DataInicio)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PacoteTuristico.CapacidadeMaxima)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.CapacidadeMaxima)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PacoteTuristico.Preco)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.Preco)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PacoteTuristico.QuantidadeDias)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.QuantidadeDias)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PacoteTuristico.Reservas)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.Reservas)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PacoteTuristico.Destinos)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PacoteTuristico.Destinos)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-page="./Edit" asp-route-id="@Model.PacoteTuristico.Id">Edit</a> |
-    <a asp-page="./Index">Back to List</a>
-</div>
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+        <title>Agência de Turismo</title>
+    </head>
+    <body>
+        <main>
+            <a asp-page="/Index">Início</a>
+            <h1>@Model.Pacote.Titulo</h1>
+            <p>ID: @Model.Pacote.Id</p>
+            <p>Início: @Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</p>
+            <p>Diária: @Model.Pacote.Preco.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))</p>
+            <p>Duração: @Model.Pacote.QuantidadeDias dias</p>
+            <p>Capacidade: @Model.Pacote.CapacidadeMaxima</p>
+            <p>Vagas: @Model.Vagas</p>
+            <h2>Destinos</h2>
+            <ul>
+                @foreach(var c in Model.Pacote.Destinos)
+                {
+                    <li>@c.Nome - @c.PaisDestino.Nome</li>
+                }
+            </ul>
+        </main>
+    </body>
+</html>

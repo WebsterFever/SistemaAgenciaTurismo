@@ -1,58 +1,27 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
-using SistemaAgenciaTurismo.Models;
 using SistemaAgenciaTurismo.Data;
-
+using SistemaAgenciaTurismo.Models;
 namespace SistemaAgenciaTurismo.Pages.PacoteTuristicoPages;
-
-public class DeleteModel : PageModel
+[Authorize]
+public class DeleteModel(SistemaAgenciaTurismoContext db, SistemaAgenciaTurismo.Services.LogService logs) : PageModel
 {
-    private readonly SistemaAgenciaTurismoContext _context;
-
-    public DeleteModel(SistemaAgenciaTurismoContext context)
+    public PacoteTuristico Pacote { get; private set; } = null!;
+    public async Task<IActionResult> OnGetAsync(int id)
     {
-        _context = context;
-    }
-
-    [BindProperty]
-    public PacoteTuristico PacoteTuristico { get; set; } = default!;
-
-    public async Task<IActionResult> OnGetAsync(int? id)
-    {
-        if (id is null)
-        {
-            return NotFound();
-        }
-
-        var pacoteturistico = await _context.PacotesTuristicos.FirstOrDefaultAsync(m => m.Id == id);
-        if (pacoteturistico is null)
-        {
-            return NotFound();
-        }
-        else
-        {
-            PacoteTuristico = pacoteturistico;
-        }
-
+        var p = await db.PacotesTuristicos.FindAsync(id);
+        if (p == null || p.DeletedAt != null)return NotFound();
+        Pacote = p;
         return Page();
     }
-
-    public async Task<IActionResult> OnPostAsync(int? id)
+    public async Task<IActionResult> OnPostAsync(int id)
     {
-        if (id is null)
-        {
-            return NotFound();
-        }
-
-        var pacoteturistico = await _context.PacotesTuristicos.FindAsync(id);
-        if (pacoteturistico != null)
-        {
-            PacoteTuristico = pacoteturistico;
-            _context.PacotesTuristicos.Remove(PacoteTuristico);
-            await _context.SaveChangesAsync();
-        }
-
-        return RedirectToPage("./Index");
+        var p = await db.PacotesTuristicos.FindAsync(id);
+        if (p == null || p.DeletedAt != null)return NotFound();
+        p.DeletedAt = DateTime.UtcNow;
+        await db.SaveChangesAsync();
+        logs.Registrar($"Pacote {id} excluído logicamente.");
+        return RedirectToPage("Index");
     }
 }

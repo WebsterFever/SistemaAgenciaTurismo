@@ -1,70 +1,51 @@
 @page
 @model SistemaAgenciaTurismo.Pages.PacoteTuristicoPages.CreateModel
-
-@{
-    ViewData["Title"] = "Create";
-}
-
-<h1>Create</h1>
-
-<h4>PacoteTuristico</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="PacoteTuristico.DeletedAt" class="control-label"></label>
-                <input asp-for="PacoteTuristico.DeletedAt" class="form-control" />
-                <span asp-validation-for="PacoteTuristico.DeletedAt" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <span class="text-danger">*</span>
-                <label asp-for="PacoteTuristico.Titulo" class="control-label"></label>
-                <input asp-for="PacoteTuristico.Titulo" class="form-control" aria-required="true"/>
-                <span asp-validation-for="PacoteTuristico.Titulo" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PacoteTuristico.DataInicio" class="control-label"></label>
-                <input asp-for="PacoteTuristico.DataInicio" class="form-control" />
-                <span asp-validation-for="PacoteTuristico.DataInicio" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PacoteTuristico.CapacidadeMaxima" class="control-label"></label>
-                <input asp-for="PacoteTuristico.CapacidadeMaxima" class="form-control" />
-                <span asp-validation-for="PacoteTuristico.CapacidadeMaxima" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PacoteTuristico.Preco" class="control-label"></label>
-                <input asp-for="PacoteTuristico.Preco" class="form-control" />
-                <span asp-validation-for="PacoteTuristico.Preco" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PacoteTuristico.QuantidadeDias" class="control-label"></label>
-                <input asp-for="PacoteTuristico.QuantidadeDias" class="form-control" />
-                <span asp-validation-for="PacoteTuristico.QuantidadeDias" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PacoteTuristico.Reservas" class="control-label"></label>
-                <input asp-for="PacoteTuristico.Reservas" class="form-control" />
-                <span asp-validation-for="PacoteTuristico.Reservas" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PacoteTuristico.Destinos" class="control-label"></label>
-                <input asp-for="PacoteTuristico.Destinos" class="form-control" />
-                <span asp-validation-for="PacoteTuristico.Destinos" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
-
-<div>
-    <a asp-page="./Index">Back to List</a>
-</div>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+        <title>Agência de Turismo</title>
+    </head>
+    <body>
+        <main>
+            <a asp-page="/Index">Início</a>
+            <h1>Cadastrar pacote turístico</h1>
+            <form method="post">
+                <div asp-validation-summary="All">
+                </div>
+                <label asp-for="Pacote.Titulo">Nome do pacote</label>
+                <input asp-for="Pacote.Titulo" type="text">
+                <span asp-validation-for="Pacote.Titulo">
+                </span>
+                <label asp-for="Pacote.DataInicio">Data de início</label>
+                <input asp-for="Pacote.DataInicio" type="date">
+                <span asp-validation-for="Pacote.DataInicio">
+                </span>
+                <label asp-for="Pacote.CapacidadeMaxima">Capacidade</label>
+                <input asp-for="Pacote.CapacidadeMaxima" type="number">
+                <span asp-validation-for="Pacote.CapacidadeMaxima">
+                </span>
+                <label asp-for="Pacote.Preco">Preço da diária</label>
+                <input asp-for="Pacote.Preco" type="number" step="0.01">
+                <span asp-validation-for="Pacote.Preco">
+                </span>
+                <label asp-for="Pacote.QuantidadeDias">Quantidade de dias</label>
+                <input asp-for="Pacote.QuantidadeDias" type="number">
+                <span asp-validation-for="Pacote.QuantidadeDias">
+                </span>
+                <label>Destinos (selecione um ou mais)</label>
+                <select asp-for="DestinoIds" multiple required>
+                    @foreach(var c in Model.Cidades)
+                    {
+                        <option value="@c.Id">@c.Nome - @c.PaisDestino.Nome</option>
+                    }
+                </select>
+                <span asp-validation-for="DestinoIds">
+                </span>
+                <button type="submit">Salvar</button>
+            </form>
+        </main>
+    </body>
+</html>

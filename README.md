@@ -19,6 +19,22 @@ Projeto acadêmico de gerenciamento de uma agência de turismo, desenvolvido no 
 - Eventos e registro de operações.
 - Autenticação e exclusão lógica de pacotes.
 
+## Organização das funcionalidades do AT
+
+- Parte 1 — Delegates e Eventos: desconto, cálculo de reservas, capacidade e registro de operações.
+- Parte 2 — Razor Pages e Validação: cadastros, consultas, anotações e acesso ao CRUD manual.
+- Parte 3 — Acesso a Dados com EF Core: contexto, entidades, relacionamentos e migrations.
+- Parte 4 — Scaffolding e Autenticação: CRUD gerado pelo Visual Studio e personalizado, além de login e logout.
+
+O menu inicial permite acessar as duas implementações de gerenciamento de pacotes:
+
+| Implementação | Páginas | Rota |
+| --- | --- | --- |
+| CRUD manual | `Pages/Pacotes` e páginas de cadastro e detalhes originais | `/Pacotes` |
+| CRUD com Scaffolding | `Pages/PacoteTuristicoPages` | `/PacoteTuristicoPages` |
+
+As duas implementações utilizam o mesmo banco de dados SQL Server e preservam a exclusão lógica dos pacotes.
+
 ## Execução local
 
 Requisitos: SDK .NET 10 e SQL Server LocalDB.

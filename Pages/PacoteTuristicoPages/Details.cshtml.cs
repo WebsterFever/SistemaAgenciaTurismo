@@ -1,38 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 using SistemaAgenciaTurismo.Models;
-using SistemaAgenciaTurismo.Data;
-
+using SistemaAgenciaTurismo.Services;
 namespace SistemaAgenciaTurismo.Pages.PacoteTuristicoPages;
-
-public class DetailsModel : PageModel
+public class DetailsModel(CadastroService cadastro) : PageModel
 {
-    private readonly SistemaAgenciaTurismoContext _context;
-    public DetailsModel(SistemaAgenciaTurismoContext context)
+    public PacoteTuristico Pacote { get; private set; } = null!;
+    public int Vagas => Pacote.CapacidadeMaxima-cadastro.Reservas.Count(x => x.PacoteTuristicoId == Pacote.Id);
+    public IActionResult OnGet(int id)
     {
-        _context = context;
-    }
-
-    public PacoteTuristico PacoteTuristico { get; set; } = default!;
-
-    public async Task<IActionResult> OnGetAsync(int? id)
-    {
-        if (id is null)
-        {
-            return NotFound();
-        }
-
-        var pacoteturistico = await _context.PacotesTuristicos.FirstOrDefaultAsync(m => m.Id == id);
-        if (pacoteturistico is null)
-        {
-            return NotFound();
-        }
-        else
-        {
-            PacoteTuristico = pacoteturistico;
-        }
-
+        var p = cadastro.Pacotes.FirstOrDefault(x => x.Id == id && x.DeletedAt == null);
+        if (p == null)return NotFound();
+        Pacote = p;
         return Page();
     }
 }

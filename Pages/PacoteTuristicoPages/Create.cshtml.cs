@@ -1,39 +1,27 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 using SistemaAgenciaTurismo.Models;
-using SistemaAgenciaTurismo.Data;
-
+using SistemaAgenciaTurismo.Services;
 namespace SistemaAgenciaTurismo.Pages.PacoteTuristicoPages;
-
-public class CreateModel : PageModel
+[Authorize]
+public class CreateModel(CadastroService cadastro) : PageModel
 {
-    private readonly SistemaAgenciaTurismoContext _context;
-
-    public CreateModel(SistemaAgenciaTurismoContext context)
-    {
-        _context = context;
-    }
-
-    public IActionResult OnGet()
-    {
-        return Page();
-    }
-
     [BindProperty]
-    public PacoteTuristico PacoteTuristico { get; set; } = default!;
-
-    // To protect from overposting attacks, see https://aka.ms/RazorPagesCRUD.
-    public async Task<IActionResult> OnPostAsync()
+    public PacoteTuristico Pacote { get; set; } = new();
+    [BindProperty]
+    public int[] DestinoIds { get; set; } = Array.Empty<int>();
+    public CidadeDestino[] Cidades => cadastro.Cidades;
+    public IActionResult OnPost()
     {
-        if (!ModelState.IsValid)
+        if (Pacote.DataInicio.Date<=DateTime.Today)ModelState.AddModelError("Pacote.DataInicio", "Informe uma data futura.");
+        if (DestinoIds.Length == 0 || DestinoIds.Distinct().Any(id => !Cidades.Any(c => c.Id == id)))ModelState.AddModelError(nameof(DestinoIds), "Selecione destinos válidos.");
+        if (!ModelState.IsValid)return Page();
+        cadastro.Add(Pacote, DestinoIds);
+        return RedirectToPage("/PacoteTuristicoPages/Details", new
         {
-            return Page();
+            id = Pacote.Id
         }
-
-        _context.PacotesTuristicos.Add(PacoteTuristico);
-        await _context.SaveChangesAsync();
-
-        return RedirectToPage("./Index");
+        );
     }
 }
